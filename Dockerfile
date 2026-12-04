@@ -22,7 +22,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     # anything outside it is wiped on every deploy.
     DATA_DIR=/var/data
 WORKDIR /app/backend
-COPY backend/requirements.txt ./
+COPY backend/requirements.txt backend/constraints.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 COPY backend/app ./app
 COPY --from=web /web/dist /app/frontend/dist
